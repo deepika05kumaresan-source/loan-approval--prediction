@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+    <style>
+        body { 
+            background-color: lavender; 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-image: url('{{ url_for("static", filename="bank-background.jpg") }}'); 
+            background-size: cover; 
+            background-repeat: no-repeat; 
+            background-position: center; 
+            background-attachment: fixed;
+        }
+        h1 { 
+            text-align: center; 
+            font-weight: bold; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            padding: 20px; 
+            background: rgba(255, 255, 255, 0.9); /* Semi-transparent for readability */
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        .result { 
+            text-align: center; 
+            margin: 20px 0; 
+        }
+        img#pieChart { 
+            max-width: 400px; 
+            margin: 20px auto; 
+            display: block; 
+            animation: boom 1s ease-out forwards; /* Added animation */
+        }
+        p { 
+            font-size: 18px; 
+            color: #333; 
+            margin: 10px 0; 
+        }
+        .animated-button { 
+            background-color: #4CAF50; 
+            color: green; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            float: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: background-color 0.3s; 
+        }
+        .animated-button:hover { 
+            background-color: #4CAF50; 
+        }
+        button { 
+            background-color: #4CAF50; /* Green background */
+            color: white; /* White text */
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            display: block; /* Replace float */
+            margin: 0 auto; /* Center it */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: background-color 0.3s; 
+            animation: pulse 2s infinite; /* Added animation */
+        }
+        button:hover { 
+            background-color: #45a049; /* Darker green on hover */
+        }
+        @keyframes pulse { /* Keyframes for button animation */
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes boom { /* New keyframes for pie chart animation */
+            0% { 
+                transform: scale(0); 
+                opacity: 0; 
+            }
+            70% { 
+                transform: scale(1.2); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+        }
+        .error { 
+            color: red; 
+            font-size: 14px; 
+            margin-top: -15px; 
+            margin-bottom: 10px; 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Loan Approval Prediction</h1>
+    <div class="container">
+        <div class="result">
+            <h2>Loan Status: {{ status }}</h2>
+            <p>Selected Algorithm: {{ algorithm }}</p>
+            <p>Loan Approval Probability: {{ probability|round(2) }}%</p>
+            <p>Auto-Generated Interest Rate: {{ interest_rate|round(2) }}%</p>
+            <img id="pieChart" src="data:image/png;base64,{{ pie_chart_url }}" alt="Pie Chart">
+            <p>Why the person is approved/rejected: {{ reason }}</p>
+        </div>
+        <a href="/"><button>Back to Input</button></a>
+    </div>
+</body>
+</html>

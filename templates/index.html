@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<style>
+    body { 
+        background-color: lavender; 
+        font-family: Arial, sans-serif; 
+        margin: 0; 
+        padding: 20px;
+        background-image: url_for('/static/bank-background.jpg'); 
+        background-size: cover; 
+        background-repeat: no-repeat; 
+        background-position: center; 
+        background-attachment: fixed;
+    }
+    h1 { 
+        text-align: center; 
+        font-weight: bold; 
+        color: #333; 
+    }
+    .subtitle { 
+        text-align: center; 
+        color: #555; 
+        font-size: 1.2em; 
+        margin: 10px 0 20px; 
+        line-height: 1.5; 
+    }
+    .center-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Ensures vertical centering */
+    }
+    .animated-button { 
+        display: block; /* Allows margin auto to work */
+        margin: 0 auto; /* Centers the button horizontally */
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px 20px; 
+        border: none; 
+        border-radius: 5px; 
+        cursor: pointer; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        transition: background-color 0.3s; 
+        animation: pulse 2s infinite; /* Added animation */
+    }
+    .animated-button:hover { 
+        background-color: #45a049; 
+    }
+    @keyframes pulse { /* Added keyframes for the animation */
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+</style>
+<body>
+    <div class="center-container">
+        <h1>LOAN APPROVAL PREDICTION</h1>
+        <p class="subtitle">Predict the Possibility, Approve with Confidence. Fast, Accurate, and Fair — The Future of Lending Starts Here.</p>
+        <a href="{{ url_for('form') }}" class="animated-button">Start</a>
+    </div>
+</body>
+</html>

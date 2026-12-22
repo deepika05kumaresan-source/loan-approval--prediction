@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+    <style>
+        body { 
+            background-color: lavender; 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        h1 { 
+            text-align: center; 
+            font-weight: bold; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 500px; 
+            margin: auto; 
+            padding: 20px; 
+            background: white; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        label { 
+            display: block; 
+            margin: 10px 0 5px; 
+            font-weight: bold; 
+        }
+        input, select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 20px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+        }
+        .animated-button { 
+            background-color: #4CAF50; 
+            color: green; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            float: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: background-color 0.3s; 
+        }
+        .animated-button:hover { 
+            background-color: #45a049; 
+        }
+        button { 
+            background-color: #4CAF50; /* Green background */
+            color: white; /* White text for "Predict" */
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            display: block; /* Replace float */
+            margin: 0 auto; /* Center it */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: background-color 0.3s; 
+            animation: pulse 2s infinite; /* Added animation */
+        }
+        button:hover { 
+            background-color: #45a049; /* Darker green on hover */
+        }
+        @keyframes pulse { /* Added keyframes for the animation */
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .error { 
+            color: red; 
+            font-size: 14px; 
+            margin-top: -15px; 
+            margin-bottom: 10px; 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Loan Approval Prediction</h1>
+    <div class="container">
+        <form id="loanForm" action="/predict" method="POST">
+            <label for="Income_Annum">Income Annum:</label>
+            <input type="number" name="Income_Annum" id="Income_Annum" required>
+            <div id="incomeError" class="error">Income must be positive</div>
+            
+            <label for="Loan_Amount">Loan Amount:</label>
+            <input type="number" name="Loan_Amount" id="Loan_Amount" required>
+            <div id="loanError" class="error">Loan amount must be positive</div>
+            
+            <label for="Tenure_Months">Tenure Months:</label>
+            <input type="number" name="Tenure_Months" id="Tenure_Months" required>
+            <div id="tenureError" class="error">Tenure must be between 1 and 360 months</div>
+            
+            <label for="Employment_Type">Employment Type:</label>
+            <select name="Employment_Type" id="Employment_Type" required>
+                <option value="Business">Business</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Salaried">Salaried</option>
+                <option value="Government">Government</option>
+            </select>
+            
+            <label for="Bank">Bank:</label>
+            <select name="Bank" id="Bank" required>
+                <option value="Kotak">Kotak</option>
+                <option value="HDFC">HDFC</option>
+                <option value="ICICI">ICICI</option>
+                <option value="PNB">PNB</option>
+                <option value="Axis">Axis</option>
+                <option value="SBI">SBI</option>
+            </select>
+            
+            <label for="CIBIL_Score">CIBIL Score:</label>
+            <input type="number" name="CIBIL_Score" id="CIBIL_Score" required>
+            <div id="cibilError" class="error">CIBIL score must be between 300 and 900</div>
+            
+            <label for="Algorithm">Algorithm:</label>
+            <select name="Algorithm" id="Algorithm" required>
+                <option value="Random Forest">Random Forest</option>
+                <option value="SVM">SVM</option>
+            </select>
+            
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>
